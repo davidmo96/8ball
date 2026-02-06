@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .scam{
+            font-size: 8px;
+        }
+        .output{
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 50px;
+
+        }
+    </style>
+</head>
+<body>
+    <h1> Doctors don't want you to know this</h1>
+    <p>Click 8 ball for unlimited life advice</p>
+    <p class="scam">$30 per advice</p>
+    <img src="Magic8ball.jpg" onclick="randomAnswer()" height="200px">
+    <div class = output id="output">
+
+    </div>
+
+
+    <script>
+        const outPut = document.getElementById("output");
+        let advice = ["git gud","just learn to code","grow that mindset!","need to rewrite the code","Banger!","get out of jail for free","fr fr no cap?","Liebherr LTM 11200-9.1, built by the german company Liebherr Group, with a lifting capacity of 1,200 metric tons. - that's nearly 700 automobiles!"];
+        let prevAdvice = "";
+ 
+        function randomAnswer(){
+           integer = Math.floor(Math.random()* 8);
+           console.log(integer)
+           answer = advice.at(integer);
+           console.log(answer);
+           if (prevAdvice != answer) {
+           outPut.innerHTML = answer;
+           prevAdvice = answer;
+           }
+            else{
+                randomAnswer();
+            }
+        }
+    </script>
+</body>
+</html>
